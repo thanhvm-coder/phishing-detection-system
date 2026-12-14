@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phishing Shield SOC Dashboard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <h1 class="brand-title">Phishing Shield SOC</h1>
+    </div>
+    <div class="topbar-right">
+      <span id="api-status" class="pill">Đang kiểm tra...</span>
+      <label class="switch-label" title="Bật/tắt bảo vệ tự động khi chuyển trang">
+        <input type="checkbox" id="protection-toggle" checked>
+        <span>Auto</span>
+      </label>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Compact Current Tab Status Card -->
+    <section class="card" aria-label="Trạng thái tab hiện tại">
+      <div class="card-head">
+        <span class="section-label">Tab hiện tại</span>
+        <span id="verdict-badge" class="status-badge status-neutral">Chưa kiểm tra</span>
+      </div>
+      <div class="tab-strip">
+        <div class="tab-info">
+          <p id="current-url" class="tab-url">Không có URL hợp lệ</p>
+          <div class="tab-meta">
+            <span>Rủi ro: <strong id="risk-score">—</strong></span>
+            <span>Độ trễ: <strong id="latency-ms">—</strong></span>
+          </div>
+        </div>
+        <div class="btn-mini-group">
+          <button id="recheck-btn" class="btn-mini" type="button">Quét lại</button>
+          <button id="clear-allowlist-btn" class="btn-mini" type="button" title="Xóa danh sách cho phép tạm thời">Xóa ngoại lệ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Batch Pre-visit URL Analysis Input -->
+    <section class="card" aria-label="Kiểm tra chủ động hàng loạt">
+      <div class="card-head">
+        <span class="section-label">Kiểm tra chủ động (Pre-visit Batch)</span>
+        <span id="url-counter" class="counter-pill">0 / 50 URL</span>
+      </div>
+      <textarea
+        id="batch-urls-input"
+        placeholder="Dán 1 hoặc nhiều URL (mỗi URL một dòng, tối đa 50 URL)...&#10;Ví dụ:&#10;https://www.wikipedia.org/wiki/Python&#10;http://paypal-verify-account.xyz/login/confirm"
+      ></textarea>
+      <div class="action-row">
+        <button id="analyze-batch-btn" class="btn-primary" type="button">Phân tích ngay</button>
+        <button id="clear-batch-btn" class="btn-secondary" type="button">Xóa trắng</button>
+      </div>
+      <div id="batch-feedback" class="feedback-banner hidden"></div>
+    </section>
+
+    <!-- Summary KPI Cards -->
+    <section id="summary-section" class="card hidden" aria-label="Thống kê tổng quan">
+      <div class="card-head">
+        <span class="section-label">Tổng quan phân tích</span>
+        <span id="batch-latency-badge" class="counter-pill">0 ms</span>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div id="kpi-total" class="kpi-value">0</div>
+          <div class="kpi-label">Tổng đã quét</div>
+        </div>
+        <div class="kpi-card kpi-safe">
+          <div id="kpi-benign" class="kpi-value">0</div>
+          <div class="kpi-label">An toàn</div>
+        </div>
+        <div class="kpi-card kpi-danger">
+          <div id="kpi-phishing" class="kpi-value">0</div>
+          <div class="kpi-label">Lừa đảo</div>
+        </div>
+      </div>
+      <div class="ratio-wrap">
+        <div class="ratio-bar" aria-label="Tỷ lệ An toàn và Lừa đảo">
+          <div id="ratio-safe-bar" class="ratio-safe"></div>
+          <div id="ratio-phish-bar" class="ratio-phish"></div>
+        </div>
+        <div class="ratio-meta">
+          <span id="phishing-rate-text">Tỷ lệ rủi ro: 0%</span>
+          <span id="cache-hit-text">Cache hits: 0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detailed Results & Filter Toolbar -->
+    <section id="results-section" class="card hidden" aria-label="Chi tiết kết quả">
+      <div class="toolbar">
+        <div class="filter-tabs" role="tablist">
+          <button class="filter-tab active" data-filter="all" type="button">Tất cả</button>
+          <button class="filter-tab" data-filter="phishing" type="button">Lừa đảo</button>
+          <button class="filter-tab" data-filter="benign" type="button">An toàn</button>
+        </div>
+        <button id="export-csv-btn" class="btn-export" type="button">Xuất báo cáo CSV</button>
+      </div>
+      <div id="results-list" class="results-list"></div>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

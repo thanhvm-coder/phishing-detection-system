@@ -1,0 +1,19 @@
+{
+  "xgboost_weight": 0.5,
+  "urlnet_weight": 0.5,
+  "decision_threshold": 0.5,
+  "tier_matched": "all_kpis_met",
+  "validation_metrics": {
+    "accuracy": 0.9990087013988325,
+    "precision": 0.9997809899255365,
+    "recall": 0.9982506013557839,
+    "f1_score": 0.9990152095415252,
+    "roc_auc": 0.9999432687800963,
+    "confusion_matrix": {
+      "tp": 4565,
+      "fp": 1,
+      "tn": 4505,
+      "fn": 8
+    }
+  }
+}

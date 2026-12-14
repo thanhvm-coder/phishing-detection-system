@@ -1,0 +1,307 @@
+{
+  "importance_type": "gain",
+  "top_10": [
+    {
+      "rank": 1,
+      "feature": "is_https",
+      "gain": 1438.05126953125,
+      "normalized_importance": 0.6056831654498185
+    },
+    {
+      "rank": 2,
+      "feature": "num_digits",
+      "gain": 259.3321838378906,
+      "normalized_importance": 0.10922638249271023
+    },
+    {
+      "rank": 3,
+      "feature": "suspicious_keyword_count",
+      "gain": 163.8590087890625,
+      "normalized_importance": 0.06901467648172213
+    },
+    {
+      "rank": 4,
+      "feature": "subdomain_length",
+      "gain": 73.60686492919922,
+      "normalized_importance": 0.031001981566127882
+    },
+    {
+      "rank": 5,
+      "feature": "brand_impersonation_flag",
+      "gain": 58.59436798095703,
+      "normalized_importance": 0.02467896870450649
+    },
+    {
+      "rank": 6,
+      "feature": "is_url_shortener",
+      "gain": 43.94451904296875,
+      "normalized_importance": 0.018508697125097003
+    },
+    {
+      "rank": 7,
+      "feature": "path_length",
+      "gain": 38.17138671875,
+      "normalized_importance": 0.016077150256929174
+    },
+    {
+      "rank": 8,
+      "feature": "num_slashes",
+      "gain": 31.04799461364746,
+      "normalized_importance": 0.013076896531368247
+    },
+    {
+      "rank": 9,
+      "feature": "url_length",
+      "gain": 26.03177833557129,
+      "normalized_importance": 0.010964150054063282
+    },
+    {
+      "rank": 10,
+      "feature": "num_dots",
+      "gain": 23.98625373840332,
+      "normalized_importance": 0.010102609273655635
+    }
+  ],
+  "all_features": [
+    {
+      "rank": 1,
+      "feature": "is_https",
+      "gain": 1438.05126953125,
+      "normalized_importance": 0.6056831654498185
+    },
+    {
+      "rank": 2,
+      "feature": "num_digits",
+      "gain": 259.3321838378906,
+      "normalized_importance": 0.10922638249271023
+    },
+    {
+      "rank": 3,
+      "feature": "suspicious_keyword_count",
+      "gain": 163.8590087890625,
+      "normalized_importance": 0.06901467648172213
+    },
+    {
+      "rank": 4,
+      "feature": "subdomain_length",
+      "gain": 73.60686492919922,
+      "normalized_importance": 0.031001981566127882
+    },
+    {
+      "rank": 5,
+      "feature": "brand_impersonation_flag",
+      "gain": 58.59436798095703,
+      "normalized_importance": 0.02467896870450649
+    },
+    {
+      "rank": 6,
+      "feature": "is_url_shortener",
+      "gain": 43.94451904296875,
+      "normalized_importance": 0.018508697125097003
+    },
+    {
+      "rank": 7,
+      "feature": "path_length",
+      "gain": 38.17138671875,
+      "normalized_importance": 0.016077150256929174
+    },
+    {
+      "rank": 8,
+      "feature": "num_slashes",
+      "gain": 31.04799461364746,
+      "normalized_importance": 0.013076896531368247
+    },
+    {
+      "rank": 9,
+      "feature": "url_length",
+      "gain": 26.03177833557129,
+      "normalized_importance": 0.010964150054063282
+    },
+    {
+      "rank": 10,
+      "feature": "num_dots",
+      "gain": 23.98625373840332,
+      "normalized_importance": 0.010102609273655635
+    },
+    {
+      "rank": 11,
+      "feature": "is_punycode",
+      "gain": 20.13330078125,
+      "normalized_importance": 0.00847980986944625
+    },
+    {
+      "rank": 12,
+      "feature": "query_length",
+      "gain": 18.039165496826172,
+      "normalized_importance": 0.007597795079832091
+    },
+    {
+      "rank": 13,
+      "feature": "num_underscores",
+      "gain": 17.80221939086914,
+      "normalized_importance": 0.0074979973392801545
+    },
+    {
+      "rank": 14,
+      "feature": "path_depth",
+      "gain": 16.115217208862305,
+      "normalized_importance": 0.006787460209368427
+    },
+    {
+      "rank": 15,
+      "feature": "is_suspicious_tld",
+      "gain": 16.05360221862793,
+      "normalized_importance": 0.006761509005044202
+    },
+    {
+      "rank": 16,
+      "feature": "num_question_marks",
+      "gain": 14.838659286499023,
+      "normalized_importance": 0.00624979534325481
+    },
+    {
+      "rank": 17,
+      "feature": "query_param_count",
+      "gain": 13.846065521240234,
+      "normalized_importance": 0.005831731435183114
+    },
+    {
+      "rank": 18,
+      "feature": "max_token_length",
+      "gain": 11.64119815826416,
+      "normalized_importance": 0.004903078144372663
+    },
+    {
+      "rank": 19,
+      "feature": "num_ampersands",
+      "gain": 9.655683517456055,
+      "normalized_importance": 0.004066812554840787
+    },
+    {
+      "rank": 20,
+      "feature": "digit_ratio",
+      "gain": 8.792828559875488,
+      "normalized_importance": 0.003703392464678203
+    },
+    {
+      "rank": 21,
+      "feature": "tld_length",
+      "gain": 7.695921897888184,
+      "normalized_importance": 0.003241393707532342
+    },
+    {
+      "rank": 22,
+      "feature": "host_length",
+      "gain": 7.500155448913574,
+      "normalized_importance": 0.0031589401504053686
+    },
+    {
+      "rank": 23,
+      "feature": "num_equals",
+      "gain": 7.385920524597168,
+      "normalized_importance": 0.003110826309104401
+    },
+    {
+      "rank": 24,
+      "feature": "letter_ratio",
+      "gain": 6.351483345031738,
+      "normalized_importance": 0.002675138654113908
+    },
+    {
+      "rank": 25,
+      "feature": "num_percent_encoded",
+      "gain": 5.432953357696533,
+      "normalized_importance": 0.0022882691717267373
+    },
+    {
+      "rank": 26,
+      "feature": "num_subdomains",
+      "gain": 5.417504787445068,
+      "normalized_importance": 0.0022817624920764136
+    },
+    {
+      "rank": 27,
+      "feature": "domain_length",
+      "gain": 4.860427379608154,
+      "normalized_importance": 0.002047130796442067
+    },
+    {
+      "rank": 28,
+      "feature": "host_entropy",
+      "gain": 4.216739654541016,
+      "normalized_importance": 0.0017760202824150255
+    },
+    {
+      "rank": 29,
+      "feature": "path_entropy",
+      "gain": 4.1277384757995605,
+      "normalized_importance": 0.0017385344731041647
+    },
+    {
+      "rank": 30,
+      "feature": "host_digit_ratio",
+      "gain": 3.980301856994629,
+      "normalized_importance": 0.0016764366328720166
+    },
+    {
+      "rank": 31,
+      "feature": "special_char_ratio",
+      "gain": 3.7142860889434814,
+      "normalized_importance": 0.0015643952363887724
+    },
+    {
+      "rank": 32,
+      "feature": "num_hyphens",
+      "gain": 2.99042010307312,
+      "normalized_importance": 0.0012595149786589301
+    },
+    {
+      "rank": 33,
+      "feature": "vowel_consonant_ratio",
+      "gain": 2.398787021636963,
+      "normalized_importance": 0.0010103290107164326
+    },
+    {
+      "rank": 34,
+      "feature": "host_hyphen_count",
+      "gain": 2.3603713512420654,
+      "normalized_importance": 0.0009941489722569952
+    },
+    {
+      "rank": 35,
+      "feature": "url_entropy",
+      "gain": 2.2866523265838623,
+      "normalized_importance": 0.0009630997508871564
+    },
+    {
+      "rank": 36,
+      "feature": "fragment_length",
+      "gain": 0.0,
+      "normalized_importance": 0.0
+    },
+    {
+      "rank": 37,
+      "feature": "num_at_symbols",
+      "gain": 0.0,
+      "normalized_importance": 0.0
+    },
+    {
+      "rank": 38,
+      "feature": "has_non_standard_port",
+      "gain": 0.0,
+      "normalized_importance": 0.0
+    },
+    {
+      "rank": 39,
+      "feature": "has_ip_address",
+      "gain": 0.0,
+      "normalized_importance": 0.0
+    },
+    {
+      "rank": 40,
+      "feature": "has_double_slash_in_path",
+      "gain": 0.0,
+      "normalized_importance": 0.0
+    }
+  ]
+}

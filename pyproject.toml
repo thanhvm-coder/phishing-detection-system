@@ -1,0 +1,43 @@
+[project]
+name = "phishing-detection-system"
+version = "0.1.0"
+description = "Real-time phishing URL detection system with XGBoost, URLNet, Flask API, and Chrome Extension MV3"
+requires-python = ">=3.10"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = [
+    "xgboost.*",
+    "tldextract.*",
+    "sklearn.*",
+    "pandas.*",
+    "pyarrow.*",
+    "cachetools.*",
+    "waitress.*",
+    "flask_cors.*",
+    "onnx.*",
+    "onnxruntime.*",
+    "matplotlib.*",
+    "seaborn.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"

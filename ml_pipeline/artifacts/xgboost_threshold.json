@@ -1,0 +1,21 @@
+{
+  "model": "xgboost",
+  "trained_at_utc": "2026-12-14T14:38:04.481267+00:00",
+  "best_iteration": 532,
+  "scale_pos_weight": 0.991078172205438,
+  "decision_threshold": 0.56,
+  "tier_matched": "all_kpis_met",
+  "validation_metrics": {
+    "accuracy": 0.9892058596761758,
+    "precision": 0.9933847850055126,
+    "recall": 0.9851301115241635,
+    "f1_score": 0.989240228370663,
+    "roc_auc": 0.9995788107292178,
+    "confusion_matrix": {
+      "tp": 4505,
+      "fp": 30,
+      "tn": 4476,
+      "fn": 68
+    }
+  }
+}

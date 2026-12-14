@@ -1,0 +1,185 @@
+{
+  "evaluated_at_utc": "2026-12-14T14:42:48.096018+00:00",
+  "dataset": {
+    "val_rows": 9079,
+    "test_rows": 9039,
+    "test_phishing": 4540,
+    "test_benign": 4499
+  },
+  "kpi_targets": {
+    "min_accuracy": 0.95,
+    "min_f1": 0.95,
+    "min_recall": 0.94,
+    "max_api_latency_ms": 200.0
+  },
+  "ensemble": {
+    "alpha": 0.5,
+    "urlnet_weight": 0.5,
+    "decision_threshold": 0.5,
+    "validation_metrics": {
+      "accuracy": 0.9990087013988325,
+      "precision": 0.9997809899255365,
+      "recall": 0.9982506013557839,
+      "f1_score": 0.9990152095415252,
+      "roc_auc": 0.9999432687800963,
+      "confusion_matrix": {
+        "tp": 4565,
+        "fp": 1,
+        "tn": 4505,
+        "fn": 8
+      }
+    }
+  },
+  "test_metrics": {
+    "xgboost": {
+      "accuracy": 0.9896006195375595,
+      "precision": 0.9946595460614153,
+      "recall": 0.9845814977973568,
+      "f1_score": 0.9895948638476866,
+      "roc_auc": 0.9995774391372336,
+      "confusion_matrix": {
+        "tp": 4470,
+        "fp": 24,
+        "tn": 4475,
+        "fn": 70
+      },
+      "decision_threshold": 0.56
+    },
+    "urlnet": {
+      "accuracy": 0.9959066268392521,
+      "precision": 0.9975690607734806,
+      "recall": 0.994273127753304,
+      "f1_score": 0.9959183673469388,
+      "roc_auc": 0.999488824241902,
+      "confusion_matrix": {
+        "tp": 4514,
+        "fp": 11,
+        "tn": 4488,
+        "fn": 26
+      },
+      "decision_threshold": 0.58
+    },
+    "ensemble": {
+      "accuracy": 0.9980086292731497,
+      "precision": 0.9984567901234568,
+      "recall": 0.9975770925110132,
+      "f1_score": 0.9980167474658439,
+      "roc_auc": 0.9999469779383181,
+      "confusion_matrix": {
+        "tp": 4529,
+        "fp": 7,
+        "tn": 4492,
+        "fn": 11
+      },
+      "decision_threshold": 0.5
+    }
+  },
+  "kpi_check": {
+    "xgboost": {
+      "accuracy_ge_95": true,
+      "f1_ge_95": true,
+      "recall_ge_94": true,
+      "all_passed": true
+    },
+    "urlnet": {
+      "accuracy_ge_95": true,
+      "f1_ge_95": true,
+      "recall_ge_94": true,
+      "all_passed": true
+    },
+    "ensemble": {
+      "accuracy_ge_95": true,
+      "f1_ge_95": true,
+      "recall_ge_94": true,
+      "all_passed": true
+    }
+  },
+  "latency_benchmark_ms": {
+    "xgboost": {
+      "mean_ms": 11.074813498853473,
+      "p50_ms": 11.258500016992912,
+      "p95_ms": 14.053640022757461,
+      "max_ms": 15.91839999309741
+    },
+    "urlnet_pytorch": {
+      "mean_ms": 100.51695400004974,
+      "p50_ms": 98.45009999116883,
+      "p95_ms": 119.49453498964427,
+      "max_ms": 135.83959999959916
+    },
+    "ensemble": {
+      "mean_ms": 15.475282501138281,
+      "p50_ms": 15.438650007126853,
+      "p95_ms": 19.807290019525677,
+      "max_ms": 23.927400005050004
+    },
+    "urlnet_onnx": {
+      "mean_ms": 4.508873000886524,
+      "p50_ms": 4.854500002693385,
+      "p95_ms": 7.652889998280443,
+      "max_ms": 12.0545000245329
+    }
+  },
+  "top_10_features": [
+    {
+      "rank": 1,
+      "feature": "is_https",
+      "gain": 1438.05126953125,
+      "normalized_importance": 0.6056831654498185
+    },
+    {
+      "rank": 2,
+      "feature": "num_digits",
+      "gain": 259.3321838378906,
+      "normalized_importance": 0.10922638249271023
+    },
+    {
+      "rank": 3,
+      "feature": "suspicious_keyword_count",
+      "gain": 163.8590087890625,
+      "normalized_importance": 0.06901467648172213
+    },
+    {
+      "rank": 4,
+      "feature": "subdomain_length",
+      "gain": 73.60686492919922,
+      "normalized_importance": 0.031001981566127882
+    },
+    {
+      "rank": 5,
+      "feature": "brand_impersonation_flag",
+      "gain": 58.59436798095703,
+      "normalized_importance": 0.02467896870450649
+    },
+    {
+      "rank": 6,
+      "feature": "is_url_shortener",
+      "gain": 43.94451904296875,
+      "normalized_importance": 0.018508697125097003
+    },
+    {
+      "rank": 7,
+      "feature": "path_length",
+      "gain": 38.17138671875,
+      "normalized_importance": 0.016077150256929174
+    },
+    {
+      "rank": 8,
+      "feature": "num_slashes",
+      "gain": 31.04799461364746,
+      "normalized_importance": 0.013076896531368247
+    },
+    {
+      "rank": 9,
+      "feature": "url_length",
+      "gain": 26.03177833557129,
+      "normalized_importance": 0.010964150054063282
+    },
+    {
+      "rank": 10,
+      "feature": "num_dots",
+      "gain": 23.98625373840332,
+      "normalized_importance": 0.010102609273655635
+    }
+  ]
+}

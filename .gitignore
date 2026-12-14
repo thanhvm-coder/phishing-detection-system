@@ -1,0 +1,22 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environment & logs
+.env
+*.log
+
+# Raw & heavy Parquet datasets (keep provenance, summary, and directory markers)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*.parquet
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cảnh báo Trang web Giả mạo (Phishing)</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 50%, #450a0a 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+    .panel {
+      max-width: 680px;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: #dc2626;
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 26px;
+      line-height: 1.25;
+    }
+    p.lead {
+      margin: 0 0 20px;
+      color: #cbd5e1;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .box {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+    .target-url {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13px;
+      color: #fca5a5;
+      word-break: break-all;
+      margin: 0 0 10px;
+    }
+    .metrics {
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+    ul#reasons-list {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      color: #fecaca;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    button {
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+    }
+    #back-btn {
+      background: #16a34a;
+      color: #ffffff;
+    }
+    #proceed-btn {
+      background: transparent;
+      border: 1px solid #64748b;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <span class="eyebrow">Phishing Shield Đã Chặn</span>
+    <h1>Trang web này có dấu hiệu lừa đảo (Phishing)</h1>
+    <p class="lead">
+      Hệ thống phát hiện thời gian thực (XGBoost &amp; URLNet) đã chặn truy cập để bảo vệ
+      mật khẩu, tài khoản và dữ liệu cá nhân của bạn.
+    </p>
+
+    <section class="box">
+      <div class="label">Liên kết bị chặn</div>
+      <p id="blocked-url" class="target-url">—</p>
+      <div class="metrics">
+        Mức độ rủi ro dự đoán: <strong id="risk-score">—</strong>
+      </div>
+    </section>
+
+    <section class="box">
+      <div class="label">Dấu hiệu bất thường phát hiện được</div>
+      <ul id="reasons-list"></ul>
+    </section>
+
+    <div class="actions">
+      <button id="back-btn" type="button">Quay lại trang an toàn</button>
+      <button id="proceed-btn" type="button">Tôi hiểu rủi ro, vẫn tiếp tục (15 phút)</button>
+    </div>
+  </main>
+
+  <script src="blocked.js"></script>
+</body>
+</html>

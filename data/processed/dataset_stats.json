@@ -1,0 +1,35 @@
+{
+  "raw_records": 60300,
+  "invalid_dropped": 3,
+  "conflicting_dropped": 0,
+  "exact_duplicates_removed": 0,
+  "downsampled_removed": 0,
+  "total_clean_records": 60297,
+  "domain_leakage_free": true,
+  "path_bias_mitigation": {
+    "applied": 1.0,
+    "benign_has_path_before": 0.0,
+    "benign_has_path_after": 0.6469666666666667,
+    "phishing_has_path": 0.9934316929068885
+  },
+  "splits": {
+    "train": {
+      "rows": 42179,
+      "phishing": 21184,
+      "benign": 20995,
+      "unique_domains": 27832
+    },
+    "val": {
+      "rows": 9079,
+      "phishing": 4573,
+      "benign": 4506,
+      "unique_domains": 6005
+    },
+    "test": {
+      "rows": 9039,
+      "phishing": 4540,
+      "benign": 4499,
+      "unique_domains": 6060
+    }
+  }
+}

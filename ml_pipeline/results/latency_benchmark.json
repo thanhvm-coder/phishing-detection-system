@@ -1,0 +1,67 @@
+{
+  "benchmarked_at_utc": "2026-12-14T14:43:37.482588+00:00",
+  "base_url": "http://127.0.0.1:5000",
+  "requested_count": 500,
+  "success_count": 500,
+  "error_count": 0,
+  "errors_sample": [],
+  "kpi_target_ms": 200.0,
+  "kpi_pass": {
+    "mean_lt_200ms": true,
+    "p95_lt_200ms": true,
+    "max_lt_200ms": true,
+    "zero_errors": true
+  },
+  "health_snapshot": {
+    "cache_maxsize": 10000,
+    "cache_size": 0,
+    "ensemble_weights": {
+      "urlnet": 0.5,
+      "xgboost": 0.5
+    },
+    "model_mode": "ensemble",
+    "models_loaded": {
+      "urlnet": true,
+      "xgboost": true
+    },
+    "onnx_active": true,
+    "status": "ok",
+    "use_onnx": true
+  },
+  "overall_http_ms": {
+    "count": 500,
+    "mean_ms": 5.384,
+    "p50_ms": 5.624,
+    "p95_ms": 7.058,
+    "p99_ms": 7.734,
+    "min_ms": 1.739,
+    "max_ms": 17.749
+  },
+  "cache_miss_http_ms": {
+    "count": 400,
+    "mean_ms": 5.879,
+    "p50_ms": 5.77,
+    "p95_ms": 7.095,
+    "p99_ms": 7.676,
+    "min_ms": 4.103,
+    "max_ms": 12.524
+  },
+  "cache_hit_http_ms": {
+    "count": 100,
+    "mean_ms": 3.406,
+    "p50_ms": 2.976,
+    "p95_ms": 5.175,
+    "p99_ms": 9.7,
+    "min_ms": 1.739,
+    "max_ms": 17.749
+  },
+  "overall_server_ms": {
+    "count": 500,
+    "mean_ms": 2.678,
+    "p50_ms": 3.125,
+    "p95_ms": 4.047,
+    "p99_ms": 4.931,
+    "min_ms": 0.057,
+    "max_ms": 7.709
+  }
+}

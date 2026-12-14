@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "mode": "real",
+  "contains_synthetic_data": false,
+  "generated_at_utc": "2026-12-14T14:14:18.686199+00:00",
+  "processed_at_utc": "2026-12-14T14:37:40.890884+00:00",
+  "sources": [
+    {
+      "source_name": "openphish",
+      "label": 1,
+      "source_url": "https://openphish.com/feed.txt",
+      "downloaded_at_utc": "2026-12-14T14:14:08.643319+00:00",
+      "local_file": "D:\\phishing-detection-system\\data\\raw\\openphish.txt",
+      "raw_count": 300,
+      "dropped_invalid_count": 0,
+      "dropped_duplicate_count": 0,
+      "dropped_conflicting_count": 0,
+      "clean_count": 300
+    },
+    {
+      "source_name": "phishing_database",
+      "label": 1,
+      "source_url": "https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-links-ACTIVE.txt",
+      "downloaded_at_utc": "2026-12-14T14:14:14.284884+00:00",
+      "local_file": "D:\\phishing-detection-system\\data\\raw\\phishing_database_backup.txt",
+      "raw_count": 30000,
+      "dropped_invalid_count": 3,
+      "dropped_duplicate_count": 0,
+      "dropped_conflicting_count": 0,
+      "clean_count": 29997
+    },
+    {
+      "source_name": "tranco_top1m",
+      "label": 0,
+      "source_url": "https://tranco-list.eu/top-1m.csv.zip",
+      "downloaded_at_utc": "2026-12-14T14:14:18.680577+00:00",
+      "local_file": "D:\\phishing-detection-system\\data\\raw\\tranco_top1m.csv",
+      "raw_count": 30000,
+      "dropped_invalid_count": 0,
+      "dropped_duplicate_count": 0,
+      "dropped_conflicting_count": 0,
+      "clean_count": 30000
+    }
+  ],
+  "totals": {
+    "raw_count": 60300,
+    "dropped_invalid_count": 3,
+    "dropped_duplicate_count": 0,
+    "dropped_conflicting_count": 0,
+    "downsampled_count": 0,
+    "clean_count": 60297
+  },
+  "preprocessing": {
+    "domain_leakage_free": true,
+    "path_bias_mitigation": {
+      "applied": 1.0,
+      "benign_has_path_before": 0.0,
+      "benign_has_path_after": 0.6469666666666667,
+      "phishing_has_path": 0.9934316929068885
+    },
+    "splits": {
+      "train": {
+        "rows": 42179,
+        "phishing": 21184,
+        "benign": 20995,
+        "unique_domains": 27832
+      },
+      "val": {
+        "rows": 9079,
+        "phishing": 4573,
+        "benign": 4506,
+        "unique_domains": 6005
+      },
+      "test": {
+        "rows": 9039,
+        "phishing": 4540,
+        "benign": 4499,
+        "unique_domains": 6060
+      }
+    }
+  }
+}
