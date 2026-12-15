@@ -21,6 +21,14 @@ Cuối cùng, em xin kính chúc quý thầy cô, Ban giảng viên Chương tr�
 
 ---
 
+## Tóm tắt Đồ án (Executive Summary)
+
+Tấn công giả mạo trực tuyến (Zero-day Phishing) liên tục thay đổi tên miền nhằm qua mặt các danh sách đen truyền thống vốn phụ thuộc vào việc cập nhật thủ công và phát hiện thụ động. Trước thực tế đó, đồ án xây dựng hệ thống phát hiện và ngăn chặn website phishing theo thời gian thực trên bộ dữ liệu thực tế 60,297 URL sạch (thu thập từ OpenPhish, Phishing.Database và Tranco Top 1M), được phân chia theo nhóm tên miền gốc eTLD+1 đảm bảo 0% rò rỉ dữ liệu giữa các tập. Kiến trúc áp dụng nguyên lý Zero Train/Serve Skew qua module dùng chung shared/, kết hợp mô hình XGBoost (40 đặc trưng từ vựng, cấu trúc và Shannon Entropy) với mạng học sâu URLNet (1D-CNN) tối ưu bằng ONNXRuntime trên CPU.
+
+Trên tập kiểm thử độc lập 9,039 mẫu, mô hình lai Ensemble (50/50) đạt Accuracy 99.80%, F1-Score 99.80%, Recall 99.76% và ROC-AUC 0.9999. Backend Flask + Waitress kết hợp TTLCache đạt độ trễ trung bình 4.597 ms (P95 5.987 ms, vượt xa ngưỡng < 100 ms), quét hàng loạt 50 URL trong 69.569 ms, và triển khai hoàn chỉnh thành Chrome Extension Manifest V3 hỗ trợ chặn tự động lẫn bảng điều khiển SOC quét chủ động.
+
+---
+
 ## 1. Tổng quan & Bảng KPI Thực nghiệm
 
 Hệ thống kết hợp học máy truyền thống (**XGBoost** [2] trên 40 đặc trưng từ vựng/cấu trúc nhằm khắc phục hạn chế cập nhật chậm của danh sách đen truyền thống [5]) và học sâu (**URLNet 1D-CNN** [1], [6] trích xuất biểu diễn ký tự và từ trực tiếp từ URL, tối ưu suy luận qua **ONNXRuntime** [12]) phục vụ bảo vệ người dùng theo thời gian thực qua **Flask + Waitress REST API** [14] và **Chrome Extension (Manifest V3)** [13].
@@ -57,6 +65,10 @@ Toàn bộ dữ liệu huấn luyện và đánh giá chính thức sử dụng 
 ---
 
 ## 3. Method (Phương pháp & Kiến trúc Hệ thống)
+
+![Hình 1. Sơ đồ kiến trúc tổng thể End-to-End của Hệ thống Phát hiện Website Phishing Thời gian Thực](system_architecture.png)
+
+*Hình 1. Sơ đồ kiến trúc tổng thể End-to-End của Hệ thống Phát hiện Website Phishing Thời gian Thực (Zero Train/Serve Skew).*
 
 ### 3.1. Kiến trúc Zero Train/Serve Skew (`shared/`)
 - **[shared/feature_extractor.py](file:///d:/phishing-detection-system/shared/feature_extractor.py):** Là nguồn chân lý duy nhất dùng chung giữa `ml_pipeline/` và `backend/`, trích xuất **40 đặc trưng thuần lexical/structural ngoại tuyến** (không gọi DNS/WHOIS/HTTP để giữ độ trễ ổn định, trung bình **0.1766 ms/URL**):
@@ -100,6 +112,14 @@ Số liệu trích xuất trực tiếp từ [metrics.json](file:///d:/phishing-
 
 Chi tiết toàn bộ 40 đặc trưng tĩnh và trọng số Gain tương ứng được liệt kê đầy đủ tại Phụ lục A.
 
+![Hình 2. Ma trận nhầm lẫn trên tập Test độc lập](../ml_pipeline/results/confusion_matrices.png)
+
+*Hình 2. Ma trận nhầm lẫn (Confusion Matrix) trên tập Test độc lập (9,039 mẫu: 4,540 phishing, 4,499 benign).*
+
+![Hình 3. Đường cong ROC và Precision-Recall](../ml_pipeline/results/roc_pr_curves.png)
+
+*Hình 3. Đường cong ROC và Precision-Recall của XGBoost, URLNet và Ensemble trên tập Test.*
+
 ### 4.2. Kết quả Benchmark Hiệu năng API Thời gian Thực
 1. **Benchmark 500 HTTP Request Đơn lẻ (`POST /api/check-url`, đọc từ [latency_benchmark.json](file:///d:/phishing-detection-system/ml_pipeline/results/latency_benchmark.json)):**
    - Tỷ lệ thành công: **500 / 500** (`error_count: 0`, `model_mode: "ensemble"`, `onnx_active: true`).
@@ -117,6 +137,35 @@ Chi tiết toàn bộ 40 đặc trưng tĩnh và trọng số Gain tương ứng
 - **`ruff check shared ml_pipeline backend tests`:** `All checks passed!` (0 lỗi).
 - **`mypy shared ml_pipeline backend`:** `Success: no issues found in 15 source files` (100% strict type hints).
 - **`pytest -v`:** **27 passed in 7.44s** (bao gồm kiểm thử trích xuất đặc trưng, không rò rỉ dữ liệu, ONNX parity, API đơn lẻ `/api/check-url`, API hàng loạt `/api/check-urls` kèm giới hạn 50 URL & cache, và tuân thủ CSP Manifest V3 của Chrome Extension).
+
+![Hình 4. Khởi tạo API và GET /api/health](screenshots/health_check.jpg)
+
+*Hình 4. Kết quả khởi tạo dịch vụ Flask + Waitress REST API và phản hồi từ endpoint `GET /api/health` xác nhận nạp thành công hai mô hình Ensemble (XGBoost + URLNet ONNX) vào RAM.*
+
+![Hình 5. Kết quả kiểm thử tự động ruff, mypy và pytest](screenshots/automated_tests.jpg)
+
+*Hình 5. Kết quả kiểm thử tự động toàn diện với `ruff` (0 lỗi), `mypy` (0 lỗi trên 15 file nguồn chính) và `pytest` (27/27 test cases đạt chuẩn).*
+
+![Hình 6. Benchmark 500 HTTP requests](screenshots/latency_benchmark.jpg)
+
+*Hình 6. Kết quả đo lường độ trễ thực tế trên 500 HTTP requests (`backend.benchmark`), đạt độ trễ trung bình dưới ngưỡng yêu cầu `< 100 ms`.*
+
+
+### 4.4. Phân tích Sai số Mô hình (Error Analysis)
+Trên tổng số 9,039 mẫu thuộc tập kiểm thử độc lập (4,540 phishing và 4,499 benign), mô hình lai Ensemble (50/50) đạt độ chính xác tổng thể 99.80%, chỉ ghi nhận 11 trường hợp bỏ sót (False Negatives — 0.24% trên lớp phishing) và 7 trường hợp cảnh báo nhầm (False Positives — 0.16% trên lớp benign). Việc mổ xẻ các sai số biên giúp làm rõ giới hạn thực tế của phương pháp phân tích chuỗi URL ngoại tuyến.
+
+Phân tích 11 trường hợp False Negatives cho thấy các mẫu bị bỏ sót chủ yếu rơi vào hai kịch bản: (1) trang giả mạo được lưu trữ trên hạ tầng đám mây/nền tảng blog hợp pháp hoặc website doanh nghiệp bị xâm nhập (ví dụ subdomain trên blogspot.com hay đường dẫn con dạng /images/index.html), và (2) các tên miền đăng ký mới sử dụng sẵn chứng chỉ HTTPS (6/11 mẫu) với đường dẫn ngắn, cấu trúc sạch và hoàn toàn không chứa từ khóa nhạy cảm (10/11 mẫu có suspicious_keyword_count = 0). Trong một số mẫu này, XGBoost vẫn gán xác suất rủi ro cao (> 0.74) nhờ tín hiệu từ phần tên miền, nhưng nhánh URLNet đánh giá thấp do hình thái chuỗi tương đồng URL thông thường, kéo xác suất pha trộn Ensemble 50/50 xuống sát dưới ngưỡng quyết định 0.500.
+
+Phân tích 7 trường hợp False Positives ghi nhận điểm chung là toàn bộ 7/7 URL sạch đều xuất hiện dưới giao thức HTTP không mã hóa (kích hoạt đặc trưng có trọng số Gain cao nhất là is_https chiếm 60.57%), đồng thời mang tên miền mã hóa Punycode (xn--...), chuỗi hostname chứa nhiều chữ số hoặc dấu gạch ngang có Shannon Entropy cao (từ 4.01 đến 4.48), hoặc đường dẫn tài liệu/quản trị dài nhiều phân đoạn. Các kết quả phân tích sai số trên liên kết trực tiếp tới định hướng cải tiến ở Phần 4: bổ sung lớp phân tích bất đồng bộ nội dung HTML DOM và xác thực metadata chứng chỉ SSL/TLS cho các URL nằm trong vùng cận ngưỡng.
+
+### 4.5. Minh họa Demo Sản phẩm (Chrome Extension Manifest V3)
+![Hình 7. Giao diện chặn tự động Chrome Extension](screenshots/extension_blocked.jpg)
+
+*Hình 7. Giao diện cảnh báo và chặn tự động theo thời gian thực (`extension/blocked.html`) trên trình duyệt Chrome khi truy cập liên kết giả mạo, hiển thị mức độ rủi ro và các dấu hiệu vi phạm cụ thể.*
+
+![Hình 8. Giao diện SOC Dashboard quét hàng loạt](screenshots/extension_batch_popup.jpg)
+
+*Hình 8. Giao diện bảng điều khiển kiểm tra chủ động hàng loạt (`extension/popup.html` - Pre-visit Batch URL Analysis) phân tích đồng thời nhiều URL hỗn hợp, hiển thị thống kê KPI tổng quan và tính năng xuất báo cáo CSV.*
 
 ---
 

@@ -1,5 +1,5 @@
 ================================================================================
-HỒ SƠ NỘP BÀI — SAMSUNG INNOVATION CAMPUS 2026 (CAPSTONE PROJECT)
+SAMSUNG INNOVATION CAMPUS 2026 (CAPSTONE PROJECT)
 ================================================================================
 
 Tên đề tài : Phát hiện website phishing bằng Machine Learning (XGBoost & URLNet)
@@ -7,7 +7,7 @@ Sinh viên  : Lê Xuân Thành
 GitHub     : https://github.com/thanhvm-coder/phishing-detection-system
 
 --------------------------------------------------------------------------------
-HƯỚNG DẪN CHẠY NHANH (WINDOWS)
+HƯỚNG DẪN CHẠY (WINDOWS)
 --------------------------------------------------------------------------------
 1. Clone mã nguồn:
    git clone https://github.com/thanhvm-coder/phishing-detection-system.git
