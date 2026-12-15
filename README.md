@@ -7,23 +7,14 @@ Hệ thống phát hiện và ngăn chặn trang web lừa đảo (phishing) the
 ## 1. Sơ đồ Kiến trúc Hệ thống
 
 ```mermaid
-%%{init: {'flowchart': {'padding': 24, 'nodeSpacing': 45, 'rankSpacing': 50}}}%%
 flowchart TD
-    DATA["`Real Dataset\n60,297 URLs`"]
-    SH["`Shared Module\n40 URL Features`"]
-    ML["`Model Training\nXGBoost & URLNet`"]
-    API["`Backend API\nFlask & Waitress`"]
-    EXT_TAB["`Chrome Tab\nAuto Blocking`"]
-    EXT_POP["`SOC Dashboard\nBatch Analysis`"]
-    BLK["`Warning Page\nPhishing Reasons`"]
-
-    DATA -->|"Split 70/15/15"| ML
-    SH -->|"Zero Skew"| ML
-    SH -->|"Direct Import"| API
-    ML -->|"ONNX + XGBoost"| API
-    EXT_TAB -->|"POST /api/check-url"| API
-    EXT_POP -->|"POST /api/check-urls"| API
-    API -->|"Block + Reasons"| BLK
+    A["Dữ liệu thực tế<br/>60.297 URL sạch"] -->|Split 70/15/15| C["Huấn luyện AI<br/>XGBoost & CNN"]
+    B["Shared Module<br/>40 Đặc trưng"] -->|Zero Skew| C
+    B -->|Import trực tiếp| F["Backend API<br/>Flask + Waitress"]
+    C -->|ONNX + XGBoost| F
+    D["Chrome Tab<br/>Chặn tự động"] -->|POST /api/check-url| F
+    E["SOC Dashboard<br/>Quét chủ động"] -->|POST /api/check-urls| F
+    F -->|Chặn + reasons| G["Trang cảnh báo<br/>Phishing / Lý do"]
 ```
 
 | Thành phần | Mô tả kỹ thuật chi tiết |
