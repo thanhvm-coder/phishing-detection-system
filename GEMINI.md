@@ -8,19 +8,83 @@ Tài liệu này cố định các quy tắc kiến trúc, chỉ tiêu kỹ thu�
 
 ```text
 phishing-detection-system/
-├── GEMINI.md          # Tài liệu quy tắc cố định của dự án
-├── data/              # Dữ liệu thô và dữ liệu đã làm sạch (PhishTank, OpenPhish, Tranco/Alexa Top 1M)
-│   ├── raw/           # Dữ liệu gốc chưa qua xử lý
-│   ├── processed/     # Tập train/val/test đã làm sạch và chống rò rỉ dữ liệu
-│   └── data_provenance.json  # Nhật ký truy xuất nguồn gốc dữ liệu (URL, UTC timestamp, thống kê lọc)
-├── shared/            # Mã nguồn dùng chung giữa ml_pipeline và backend (tránh train/serve skew)
-│   ├── feature_extractor.py  # Trích xuất đặc trưng URL thống nhất cho train & inference
-│   ├── url_tokenizer.py      # Chuẩn hóa & mã hóa char/word-level dùng chung cho URLNet
-│   └── exceptions.py         # Hệ thống ngoại lệ dùng chung
-├── ml_pipeline/       # Tiền xử lý, huấn luyện XGBoost & URLNet (CNN), đánh giá và xuất báo cáo
-├── backend/           # Flask REST API phục vụ suy luận thời gian thực (< 200ms/request)
-├── extension/         # Chrome Extension (Manifest V3) phát hiện, chặn và cảnh báo người dùng
-└── tests/             # Unit tests, integration tests và benchmark độ trễ
+├── .env.example                      # Biến môi trường mẫu (MODEL_MODE=ensemble, USE_ONNX=true, MAX_BATCH_SIZE=50)
+├── .gitignore                        # Quy tắc bỏ qua .venv, cache, data/raw và *.parquet
+├── GEMINI.md                         # Tài liệu quy tắc cố định của dự án
+├── README.md                         # Tài liệu tổng quan, kiến trúc & hướng dẫn cài đặt
+├── pyproject.toml                    # Cấu hình ruff, mypy strict và pytest
+├── requirements.txt                  # Danh sách thư viện Python 3.10+
+├── start_server.bat                  # Script khởi động nhanh Flask API bằng .venv (1-click)
+├── data/                             # Dữ liệu thô, dữ liệu đã làm sạch & nhật ký truy xuất nguồn gốc
+│   ├── README.md                     # Mô tả nguồn dữ liệu & schema Parquet
+│   ├── data_provenance.json          # Nhật ký truy xuất nguồn gốc (URL, UTC timestamp, thống kê lọc)
+│   ├── dataset_summary.md            # Bảng tóm tắt phân bố dữ liệu tự động
+│   ├── raw/                          # Dữ liệu gốc chưa qua xử lý (bỏ qua trên Git)
+│   │   ├── openphish.txt
+│   │   ├── phishing_database_backup.txt
+│   │   └── tranco_top1m.csv
+│   └── processed/                    # Tập dữ liệu đã làm sạch & chia nhóm eTLD+1 (*.parquet bỏ qua trên Git)
+│       ├── dataset_stats.json
+│       ├── train.parquet
+│       ├── val.parquet
+│       └── test.parquet
+├── shared/                           # Mã nguồn dùng chung giữa ml_pipeline và backend (Zero Train/Serve Skew)
+│   ├── __init__.py
+│   ├── exceptions.py                 # Hệ thống ngoại lệ dùng chung
+│   ├── feature_extractor.py          # Trích xuất 40 đặc trưng URL offline + Shannon Entropy + explain_signals
+│   └── url_tokenizer.py              # Chuẩn hóa & mã hóa char/word-level dùng chung cho URLNet
+├── ml_pipeline/                      # Tiền xử lý, huấn luyện XGBoost & URLNet (1D-CNN), đánh giá & báo cáo
+│   ├── __init__.py
+│   ├── config.py                     # Cấu hình tập trung (seed=42, KPIs, siêu tham số)
+│   ├── download_data.py              # Tải OpenPhish / PhishTank (backup) / Alexa -> Tranco Top 1M
+│   ├── preprocess.py                 # Làm sạch, xử lý lệch cấu trúc URL & Grouped Stratified Split 70/15/15
+│   ├── train_xgboost.py              # Huấn luyện XGBoost, tìm ngưỡng tối ưu Validation & Top 10 Feature Importance
+│   ├── urlnet_model.py               # Kiến trúc PyTorch 1D-CNN tường minh & xuất ONNXRuntime
+│   ├── train_urlnet.py               # Huấn luyện URLNet (CPU/CUDA, 10% <UNK> dropout) & kiểm tra parity ONNX
+│   ├── train_urlnet_colab.ipynb      # Notebook huấn luyện URLNet trên Google Colab GPU
+│   ├── evaluate.py                   # Đánh giá độc lập Test Set (5 chỉ số), benchmark CPU & xuất báo cáo
+│   ├── artifacts/                    # Trọng số mô hình, từ điển token & cấu hình ngưỡng (< 6 MB)
+│   │   ├── ensemble_config.json
+│   │   ├── urlnet.onnx
+│   │   ├── urlnet.pt
+│   │   ├── urlnet_config.json
+│   │   ├── urlnet_threshold.json
+│   │   ├── urlnet_vocab.json
+│   │   ├── xgboost_feature_importance.json
+│   │   ├── xgboost_model.json
+│   │   └── xgboost_threshold.json
+│   └── results/                      # Kết quả thực nghiệm & biểu đồ đọc tự động (Zero Hallucination)
+│       ├── confusion_matrices.png
+│       ├── evaluation_report.md
+│       ├── latency_benchmark.json
+│       ├── metrics.json
+│       └── roc_pr_curves.png
+├── backend/                          # Flask + Waitress REST API suy luận thời gian thực (< 200ms/request)
+│   ├── __init__.py
+│   ├── app.py                        # Endpoints /api/health, /api/check-url, /api/check-urls + TTLCache
+│   └── benchmark.py                  # Script benchmark 500 HTTP requests thực tế
+├── extension/                        # Chrome Extension (Manifest V3) chặn tự động & SOC Batch Dashboard
+│   ├── manifest.json                 # Cấu hình Manifest V3 tuân thủ CSP
+│   ├── background.js                 # Service Worker giám sát tab, fail-open & chuyển hướng phishing
+│   ├── blocked.html                  # Trang cảnh báo toàn màn hình khi phát hiện phishing
+│   ├── blocked.js                    # Xử lý hiển thị reasons & cho phép tạm thời (15 phút)
+│   ├── popup.html                    # Giao diện SOC Dashboard (tab hiện tại + quét hàng loạt 50 URLs)
+│   ├── popup.css                     # Style SOC Dashboard (440px, cuộn mượt)
+│   ├── popup.js                      # Logic quét batch, bộ lọc trạng thái & xuất báo cáo CSV
+│   └── icons/                        # Biểu tượng extension
+│       ├── icon16.png
+│       ├── icon48.png
+│       └── icon128.png
+├── docs/                             # Báo cáo học thuật dự án
+│   └── CAPSTONE_REPORT.md            # Báo cáo Capstone chuẩn hội đồng Samsung Innovation Campus 2026
+├── submission_deliverables/          # Bộ hồ sơ nộp bài hoàn chỉnh
+│   ├── Bao_Cao_Capstone_Phishing_Detection_LeXuanThanh.docx
+│   ├── Slide_Thuyet_Trinh_Phishing_Detection.pptx
+│   └── LINK_GITHUB.txt
+└── tests/                            # Unit tests & integration tests (pytest)
+    ├── test_backend_api.py
+    ├── test_feature_extractor.py
+    └── test_pipeline.py
 ```
 
 ### Quy tắc Chống Sai lệch Đặc trưng (Zero Train/Serve Skew)
