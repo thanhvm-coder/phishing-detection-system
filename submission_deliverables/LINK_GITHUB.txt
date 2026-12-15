@@ -1,0 +1,32 @@
+================================================================================
+HỒ SƠ NỘP BÀI — SAMSUNG INNOVATION CAMPUS 2026 (CAPSTONE PROJECT)
+================================================================================
+
+Tên đề tài : Phát hiện website phishing bằng Machine Learning (XGBoost & URLNet)
+Sinh viên  : Lê Xuân Thành
+GitHub     : https://github.com/thanhvm-coder/phishing-detection-system
+
+--------------------------------------------------------------------------------
+HƯỚNG DẪN CHẠY NHANH (WINDOWS)
+--------------------------------------------------------------------------------
+1. Clone mã nguồn:
+   git clone https://github.com/thanhvm-coder/phishing-detection-system.git
+   cd phishing-detection-system
+
+2. Tạo môi trường ảo & cài đặt thư viện:
+   python -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+
+3. Khởi động nhanh Backend Flask API (1-Click):
+   Nhấp đúp chuột vào file `start_server.bat` ở thư mục gốc
+   (hoặc chạy `.\.venv\Scripts\python.exe -m backend.app`).
+   Server mặc định lắng nghe tại: http://127.0.0.1:5000
+
+4. Nạp Chrome Extension (Manifest V3):
+   - Mở trình duyệt Chrome -> truy cập `chrome://extensions`
+   - Bật "Developer mode" -> bấm "Load unpacked" -> chọn thư mục `extension/`
+
+5. Kiểm tra 2 chế độ bảo vệ:
+   - Chặn tự động theo tab (`POST /api/check-url`) -> chuyển hướng sang `blocked.html`
+   - SOC Dashboard kiểm tra chủ động hàng loạt (`POST /api/check-urls`, tối đa 50 URL) -> xuất báo cáo CSV
+================================================================================

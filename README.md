@@ -7,14 +7,22 @@ Hệ thống phát hiện và ngăn chặn trang web lừa đảo (phishing) the
 ## 1. Sơ đồ Kiến trúc Hệ thống
 
 ```mermaid
-flowchart LR
-    DATA["Dữ liệu thực tế (OpenPhish, Phishing.Database, Tranco Top 1M)"] -->|"Grouped Split 70/15/15 (0% rò rỉ domain)"| ML["ml_pipeline/ (XGBoost + URLNet 1D-CNN -> ONNX)"]
-    SH["shared/ (40 Đặc trưng + Shannon Entropy + Tokenizer)"] -->|"Zero Train/Serve Skew"| ML
-    SH -->|"Import trực tiếp"| API["backend/ (Flask + Waitress + TTLCache)"]
-    ML -->|"Artifacts (< 6 MB)"| API
-    EXT_TAB["Chrome Tab (background.js)"] -->|"POST /api/check-url (1500ms timeout, fail-open)"| API
-    API -->|"is_phishing = true + reasons"| BLK["blocked.html (Chặn & Cảnh báo)"]
-    EXT_POP["SOC Dashboard Popup (popup.html)"] -->|"POST /api/check-urls (tối đa 50 URLs)"| API
+flowchart TD
+    DATA["Dữ liệu thực tế<br/>OpenPhish · Phishing.Database · Tranco Top 1M"]
+    SH["Module dùng chung (shared/)<br/>40 Đặc trưng · Shannon Entropy · Tokenizer"]
+    ML["Huấn luyện (ml_pipeline/)<br/>XGBoost + URLNet 1D-CNN → ONNX"]
+    API["Backend API (backend/)<br/>Flask + Waitress + TTLCache"]
+    EXT_TAB["Chrome Tab (background.js)<br/>Giám sát điều hướng tự động"]
+    EXT_POP["SOC Dashboard (popup.html)<br/>Kiểm tra chủ động hàng loạt"]
+    BLK["Trang cảnh báo (blocked.html)<br/>Chặn &amp; hiển thị lý do (reasons)"]
+
+    DATA -->|"Grouped Split 70/15/15<br/>(0% rò rỉ domain)"| ML
+    SH -->|"Zero Train/Serve Skew"| ML
+    SH -->|"Import trực tiếp"| API
+    ML -->|"Model Artifacts<br/>(&lt; 6 MB)"| API
+    EXT_TAB -->|"POST /api/check-url<br/>(timeout 1500ms, fail-open)"| API
+    EXT_POP -->|"POST /api/check-urls<br/>(tối đa 50 URLs)"| API
+    API -->|"is_phishing = true<br/>+ danh sách reasons"| BLK
 ```
 
 ---
