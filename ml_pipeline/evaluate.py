@@ -390,12 +390,12 @@ def _render_evaluation_markdown(
             "",
             "## 3. Độ trễ Suy luận Đơn lẻ trên CPU (200 URL Test thực tế)",
             "",
-            "| Thành phần | Mean (ms) | P50 (ms) | P95 (ms) | Max (ms) | < 200ms |",
+            "| Thành phần | Mean (ms) | P50 (ms) | P95 (ms) | Max (ms) | < 100ms |",
             "| :--- | ---: | ---: | ---: | ---: | :---: |",
         ]
     )
     for name, lat in metrics_payload["latency_benchmark_ms"].items():
-        ok = "PASS" if lat["p95_ms"] < 200.0 else "FAIL"
+        ok = "PASS" if lat["p95_ms"] < 100.0 else "FAIL"
         lines.append(
             f"| `{name}` | {lat['mean_ms']:.2f} | {lat['p50_ms']:.2f} | "
             f"{lat['p95_ms']:.2f} | {lat['max_ms']:.2f} | **{ok}** |"
@@ -530,7 +530,7 @@ def run_evaluation(
             "min_accuracy": cfg.kpi.min_accuracy,
             "min_f1": cfg.kpi.min_f1,
             "min_recall": cfg.kpi.min_recall,
-            "max_api_latency_ms": 200.0,
+            "max_api_latency_ms": 100.0,
         },
         "ensemble": {
             "alpha": alpha,

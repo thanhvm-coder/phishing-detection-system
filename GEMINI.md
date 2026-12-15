@@ -59,7 +59,7 @@ phishing-detection-system/
 │       ├── latency_benchmark.json
 │       ├── metrics.json
 │       └── roc_pr_curves.png
-├── backend/                          # Flask + Waitress REST API suy luận thời gian thực (< 200ms/request)
+├── backend/                          # Flask + Waitress REST API suy luận thời gian thực (< 100ms/request)
 │   ├── __init__.py
 │   ├── app.py                        # Endpoints /api/health, /api/check-url, /api/check-urls + TTLCache
 │   └── benchmark.py                  # Script benchmark 500 HTTP requests thực tế
@@ -90,7 +90,7 @@ phishing-detection-system/
 ### Quy tắc Chống Sai lệch Đặc trưng (Zero Train/Serve Skew)
 - **`shared/feature_extractor.py`** là nguồn chân lý duy nhất (single source of truth) cho việc trích xuất đặc trưng dạng bảng (XGBoost). Cả `ml_pipeline/` và `backend/` bắt buộc import trực tiếp từ `shared/`, nghiêm cấm sao chép hoặc viết lại logic trích xuất đặc trưng ở hai nơi khác nhau.
 - **`shared/url_tokenizer.py`** là nguồn chân lý duy nhất cho chuẩn hóa chuỗi và mã hóa token ký tự/từ phục vụ URLNet (CNN).
-- Mọi hàm trong `shared/` phải **thuần xác định (deterministic)** và **chỉ xử lý ngoại tuyến (offline/lexical/structural)**; **nghiêm cấm** gọi mạng trực tiếp (DNS, WHOIS, HTTP GET, SSL handshake) trong đường dẫn suy luận đồng bộ để bảo vệ ngưỡng độ trễ < 200ms.
+- Mọi hàm trong `shared/` phải **thuần xác định (deterministic)** và **chỉ xử lý ngoại tuyến (offline/lexical/structural)**; **nghiêm cấm** gọi mạng trực tiếp (DNS, WHOIS, HTTP GET, SSL handshake) trong đường dẫn suy luận đồng bộ để bảo vệ ngưỡng độ trễ < 100ms.
 
 ---
 
@@ -118,7 +118,7 @@ Kèm theo Confusion Matrix (TP, FP, TN, FN), ngưỡng phân loại (decision th
 - Mọi bước hiệu chỉnh siêu tham số và tối ưu ngưỡng quyết định (threshold tuning nhằm đạt Recall $\ge 94\%$) chỉ được thực hiện trên **Validation Set**, tuyệt đối không điều chỉnh theo **Test Set**.
 
 ### 2.4. Hiệu năng API (Latency)
-- **Tổng độ trễ (End-to-End Latency) của Flask API bắt buộc $< 200\text{ ms/request}$** (kiểm chứng cả trung bình và P95 trên môi trường chạy thực tế CPU).
+- **Tổng độ trễ (End-to-End Latency) của Flask API bắt buộc $< 100\text{ ms/request}$** (kiểm chứng cả trung bình và P95 trên môi trường chạy thực tế CPU).
 - Bắt buộc nạp sẵn mô hình (XGBoost, URLNet, vocabulary, scaler/config) **một lần duy nhất khi khởi động server** (startup preloading), không nạp lại theo từng request.
 - Chạy PyTorch URLNet ở chế độ `eval()` + `torch.inference_mode()` (khuyến khích hỗ trợ ONNX Runtime trên CPU) và áp dụng bộ nhớ đệm TTL (in-memory cache) cho các URL kiểm tra lặp lại.
 - Mỗi response API nên trả về trường `latency_ms` để giám sát hiệu năng liên tục.

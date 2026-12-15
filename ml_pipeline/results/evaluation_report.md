@@ -1,6 +1,6 @@
 # Báo cáo Đánh giá Mô hình Phát hiện Phishing (Test Set)
 
-- **Thời gian đánh giá (UTC):** `2026-12-14T14:42:48.096018+00:00`
+- **Thời gian đánh giá (UTC):** `2026-12-15T04:28:44.546559+00:00`
 - **Số mẫu Validation:** `9,079` | **Số mẫu Test độc lập:** `9,039`
 - **Ensemble Weight:** `alpha=0.50` (`0.50 * XGBoost + 0.50 * URLNet`)
 
@@ -22,12 +22,12 @@
 
 ## 3. Độ trễ Suy luận Đơn lẻ trên CPU (200 URL Test thực tế)
 
-| Thành phần | Mean (ms) | P50 (ms) | P95 (ms) | Max (ms) | < 200ms |
+| Thành phần | Mean (ms) | P50 (ms) | P95 (ms) | Max (ms) | < 100ms |
 | :--- | ---: | ---: | ---: | ---: | :---: |
-| `xgboost` | 11.07 | 11.26 | 14.05 | 15.92 | **PASS** |
-| `urlnet_pytorch` | 100.52 | 98.45 | 119.49 | 135.84 | **PASS** |
-| `ensemble` | 15.48 | 15.44 | 19.81 | 23.93 | **PASS** |
-| `urlnet_onnx` | 4.51 | 4.85 | 7.65 | 12.05 | **PASS** |
+| `xgboost` | 11.57 | 11.56 | 14.52 | 23.91 | **PASS** |
+| `urlnet_pytorch` | 102.77 | 99.18 | 122.83 | 239.87 | **FAIL** |
+| `ensemble` | 15.93 | 15.43 | 21.24 | 26.92 | **PASS** |
+| `urlnet_onnx` | 5.21 | 5.37 | 8.80 | 13.84 | **PASS** |
 
 ## 4. Top 10 Đặc trưng Quan trọng Nhất (XGBoost Gain)
 

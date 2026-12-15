@@ -53,7 +53,7 @@ def test_check_url_benign_and_phishing_with_reasons_and_cache(
         assert benign_data["is_phishing"] is False, f"False positive on {benign_url}"
         assert benign_data["label"] == "benign"
         assert isinstance(benign_data["reasons"], list)
-        assert benign_data["latency_ms"] < 200.0
+        assert benign_data["latency_ms"] < 100.0
 
     phish_url = "http://paypal-verify-account.xyz/login/confirm?session=998877"
     phish_resp = ensemble_client.post("/api/check-url", json={"url": phish_url})
@@ -63,7 +63,7 @@ def test_check_url_benign_and_phishing_with_reasons_and_cache(
     assert phish_data["label"] == "phishing"
     assert phish_data["cached"] is False
     assert len(phish_data["reasons"]) >= 1
-    assert phish_data["latency_ms"] < 200.0
+    assert phish_data["latency_ms"] < 100.0
 
     # Repeat same URL -> should hit TTLCache
     cached_resp = ensemble_client.post("/api/check-url", json={"url": phish_url})
@@ -111,7 +111,7 @@ def test_individual_model_modes(mode: str) -> None:
     assert data["model_mode"] == mode
     assert mode in data["model_scores"]
     assert isinstance(data["reasons"], list)
-    assert data["latency_ms"] < 200.0
+    assert data["latency_ms"] < 100.0
 
 
 def test_check_urls_batch_mixed_summary_and_cache(

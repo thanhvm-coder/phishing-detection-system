@@ -1,6 +1,6 @@
 # Phishing Website Detection System (XGBoost + URLNet + Chrome Extension MV3)
 
-Hệ thống phát hiện và ngăn chặn trang web lừa đảo (phishing) theo thời gian thực đạt chuẩn hội đồng **Samsung Innovation Campus 2026**, kết hợp **XGBoost** (40 đặc trưng lexical/structural ngoại tuyến) và **URLNet (PyTorch 1D-CNN + ONNXRuntime)** thông qua **Flask Waitress API** (`< 200ms/request`) và **Chrome Extension (Manifest V3)**.
+Hệ thống phát hiện và ngăn chặn trang web lừa đảo (phishing) theo thời gian thực đạt chuẩn hội đồng **Samsung Innovation Campus 2026**, kết hợp **XGBoost** (40 đặc trưng lexical/structural ngoại tuyến) và **URLNet (PyTorch 1D-CNN + ONNXRuntime)** thông qua **Flask Waitress API** (`< 100ms/request`) và **Chrome Extension (Manifest V3)**.
 
 ---
 
@@ -38,8 +38,8 @@ flowchart TD
 | **Ensemble Test Set (`9,039` mẫu, 50/50)** | Accuracy **99.80%** · Precision **99.85%** · Recall **99.76%** · F1 **99.80%** · ROC-AUC **0.9999** | Acc/F1 >= 95%, Rec >= 94% | **PASS** |
 | **XGBoost Test Set (`9,039` mẫu)** | Accuracy **98.96%** · Precision **99.47%** · Recall **98.46%** · F1 **98.96%** · ROC-AUC **0.9996** | Acc/F1 >= 95%, Rec >= 94% | **PASS** |
 | **URLNet 1D-CNN Test Set (`9,039` mẫu)** | Accuracy **99.59%** · Precision **99.76%** · Recall **99.43%** · F1 **99.59%** · ROC-AUC **0.9995** | Acc/F1 >= 95%, Rec >= 94% | **PASS** |
-| **Benchmark 500 HTTP Requests (`/api/check-url`)** | `500/500 OK` · Mean **5.384 ms** · P50 **5.624 ms** · P95 **7.058 ms** · Max **17.749 ms** | `< 200 ms` | **PASS** |
-| **Quét Hàng loạt 50 URL (`/api/check-urls`)** | Cache-miss: **69.569 ms** (HTTP) · Cache-hit: **3.554 ms** (HTTP) | `< 200 ms` | **PASS** |
+| **Benchmark 500 HTTP Requests (`/api/check-url`)** | `500/500 OK` · Mean **5.356 ms** · P50 **5.610 ms** · P95 **7.342 ms** · Max **18.230 ms** | `< 100 ms` | **PASS** |
+| **Quét Hàng loạt 50 URL (`/api/check-urls`)** | Cache-miss: **69.569 ms** (HTTP) · Cache-hit: **3.554 ms** (HTTP) | `< 100 ms` | **PASS** |
 | **Kiểm tra chất lượng mã nguồn** | `ruff`: 0 lỗi · `mypy`: 0 lỗi (15 file) · `pytest`: **27/27 passed** | 100% pass | **PASS** |
 
 Xem phân tích chi tiết phương pháp toán học và kết quả tại [`docs/CAPSTONE_REPORT.md`](docs/CAPSTONE_REPORT.md).

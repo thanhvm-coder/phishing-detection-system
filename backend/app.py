@@ -1,4 +1,4 @@
-"""Lean, high-performance Flask REST API for real-time phishing detection (< 200ms).
+"""Lean, high-performance Flask REST API for real-time phishing detection (< 100ms).
 
 Features:
 - Startup preloading of XGBoost, ONNX/PyTorch URLNet, tokenizer, and ensemble config.

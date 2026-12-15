@@ -1,4 +1,4 @@
-"""Live HTTP latency benchmark for the running Flask API (< 200ms/request KPI).
+"""Live HTTP latency benchmark for the running Flask API (< 100ms/request KPI).
 
 Sends 500 real HTTP POST requests to ``/api/check-url`` (mix of unseen URLs from
 ``data/processed/test.parquet`` and repeated cache-hit URLs) and persists
@@ -127,7 +127,7 @@ def run_benchmark(
     hit_stats = _summarize_latencies(hit_http_ms)
     server_stats = _summarize_latencies(server_ms)
 
-    kpi_target_ms = 200.0
+    kpi_target_ms = 100.0
     report: dict[str, Any] = {
         "benchmarked_at_utc": datetime.now(timezone.utc).isoformat(),
         "base_url": base_url,
@@ -137,9 +137,9 @@ def run_benchmark(
         "errors_sample": errors[:5],
         "kpi_target_ms": kpi_target_ms,
         "kpi_pass": {
-            "mean_lt_200ms": bool(float(overall_stats["mean_ms"]) < kpi_target_ms),
-            "p95_lt_200ms": bool(float(overall_stats["p95_ms"]) < kpi_target_ms),
-            "max_lt_200ms": bool(float(overall_stats["max_ms"]) < kpi_target_ms),
+            "mean_lt_100ms": bool(float(overall_stats["mean_ms"]) < kpi_target_ms),
+            "p95_lt_100ms": bool(float(overall_stats["p95_ms"]) < kpi_target_ms),
+            "max_lt_100ms": bool(float(overall_stats["max_ms"]) < kpi_target_ms),
             "zero_errors": len(errors) == 0,
         },
         "health_snapshot": health_snapshot,
@@ -197,7 +197,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         test_parquet=args.test_parquet,
         output_path=args.output,
     )
-    if report["error_count"] > 0 or not report["kpi_pass"]["p95_lt_200ms"]:
+    if report["error_count"] > 0 or not report["kpi_pass"]["p95_lt_100ms"]:
         return 1
     return 0
 
