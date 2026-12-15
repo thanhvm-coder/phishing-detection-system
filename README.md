@@ -8,22 +8,31 @@ Hệ thống phát hiện và ngăn chặn trang web lừa đảo (phishing) the
 
 ```mermaid
 flowchart TD
-    DATA["Dữ liệu thực tế<br/>OpenPhish · Phishing.Database · Tranco Top 1M"]
-    SH["Module dùng chung (shared/)<br/>40 Đặc trưng · Shannon Entropy · Tokenizer"]
-    ML["Huấn luyện (ml_pipeline/)<br/>XGBoost + URLNet 1D-CNN → ONNX"]
-    API["Backend API (backend/)<br/>Flask + Waitress + TTLCache"]
-    EXT_TAB["Chrome Tab (background.js)<br/>Giám sát điều hướng tự động"]
-    EXT_POP["SOC Dashboard (popup.html)<br/>Kiểm tra chủ động hàng loạt"]
-    BLK["Trang cảnh báo (blocked.html)<br/>Chặn &amp; hiển thị lý do (reasons)"]
+    DATA["Dữ liệu thực tế&nbsp;&nbsp;<br/>60.297 URL sạch&nbsp;&nbsp;"]
+    SH["Shared Module&nbsp;&nbsp;<br/>40 Đặc trưng URL&nbsp;&nbsp;"]
+    ML["Huấn luyện AI&nbsp;&nbsp;<br/>XGBoost + URLNet&nbsp;&nbsp;"]
+    API["Backend API&nbsp;&nbsp;<br/>Flask + Waitress&nbsp;&nbsp;"]
+    EXT_TAB["Chrome Tab&nbsp;&nbsp;<br/>Chặn tự động&nbsp;&nbsp;"]
+    EXT_POP["SOC Dashboard&nbsp;&nbsp;<br/>Quét chủ động&nbsp;&nbsp;"]
+    BLK["Trang cảnh báo&nbsp;&nbsp;<br/>Phishing / Lý do&nbsp;&nbsp;"]
 
-    DATA -->|"Grouped Split 70/15/15<br/>(0% rò rỉ domain)"| ML
-    SH -->|"Zero Train/Serve Skew"| ML
-    SH -->|"Import trực tiếp"| API
-    ML -->|"Model Artifacts<br/>(&lt; 6 MB)"| API
-    EXT_TAB -->|"POST /api/check-url<br/>(timeout 1500ms, fail-open)"| API
-    EXT_POP -->|"POST /api/check-urls<br/>(tối đa 50 URLs)"| API
-    API -->|"is_phishing = true<br/>+ danh sách reasons"| BLK
+    DATA -->|"Split 70/15/15&nbsp;&nbsp;"| ML
+    SH -->|"Zero Skew&nbsp;&nbsp;"| ML
+    SH -->|"Import trực tiếp&nbsp;&nbsp;"| API
+    ML -->|"ONNX + XGBoost&nbsp;&nbsp;"| API
+    EXT_TAB -->|"POST /api/check-url&nbsp;&nbsp;"| API
+    EXT_POP -->|"POST /api/check-urls&nbsp;&nbsp;"| API
+    API -->|"Chặn + reasons&nbsp;&nbsp;"| BLK
 ```
+
+| Thành phần | Mô tả kỹ thuật chi tiết |
+| :--- | :--- |
+| **Dữ liệu thực tế** | OpenPhish (`300`), Phishing.Database (`29,997`), Tranco Top 1M (`30,000`); chia Grouped Stratified Split `70/15/15` theo `eTLD+1` (`0%` rò rỉ domain). |
+| **Shared Module (`shared/`)** | Nguồn chân lý duy nhất tránh train/serve skew: 40 đặc trưng URL ngoại tuyến, Shannon Entropy, `URLTokenizer` char/word-level và giải thích `reasons`. |
+| **Huấn luyện AI (`ml_pipeline/`)** | Huấn luyện XGBoost và mạng 1D-CNN `URLNet` (PyTorch + 10% `<UNK>` dropout), tối ưu ngưỡng trên Validation Set và xuất ONNX (`< 6 MB` artifacts). |
+| **Backend API (`backend/`)** | Flask + Waitress WSGI nạp sẵn mô hình vào RAM (`nthread=1`, ONNXRuntime) + `TTLCache`, phục vụ `/api/check-url` và `/api/check-urls` (tối đa 50 URLs). |
+| **Chrome Tab (`background.js`)** | Giám sát `chrome.tabs.onUpdated` với timeout `1500ms`, cơ chế fail-open (`OFF`) khi API ngoại tuyến, chuyển hướng phishing sang `blocked.html`. |
+| **SOC Dashboard (`popup.html`)** | Kiểm tra chủ động hàng loạt trước khi truy cập (tối đa 50 URL/lần), 3 thẻ KPI, thanh tỷ lệ rủi ro, bộ lọc trạng thái và xuất báo cáo CSV UTF-8 BOM. |
 
 ---
 
