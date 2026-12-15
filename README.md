@@ -7,31 +7,32 @@ Hệ thống phát hiện và ngăn chặn trang web lừa đảo (phishing) the
 ## 1. Sơ đồ Kiến trúc Hệ thống
 
 ```mermaid
+%%{init: {'flowchart': {'padding': 24, 'nodeSpacing': 45, 'rankSpacing': 50}}}%%
 flowchart TD
-    DATA["Dữ liệu thực tế&nbsp;&nbsp;<br/>60.297 URL sạch&nbsp;&nbsp;"]
-    SH["Shared Module&nbsp;&nbsp;<br/>40 Đặc trưng URL&nbsp;&nbsp;"]
-    ML["Huấn luyện AI&nbsp;&nbsp;<br/>XGBoost + URLNet&nbsp;&nbsp;"]
-    API["Backend API&nbsp;&nbsp;<br/>Flask + Waitress&nbsp;&nbsp;"]
-    EXT_TAB["Chrome Tab&nbsp;&nbsp;<br/>Chặn tự động&nbsp;&nbsp;"]
-    EXT_POP["SOC Dashboard&nbsp;&nbsp;<br/>Quét chủ động&nbsp;&nbsp;"]
-    BLK["Trang cảnh báo&nbsp;&nbsp;<br/>Phishing / Lý do&nbsp;&nbsp;"]
+    DATA["`Real Dataset\n60,297 URLs`"]
+    SH["`Shared Module\n40 URL Features`"]
+    ML["`Model Training\nXGBoost & URLNet`"]
+    API["`Backend API\nFlask & Waitress`"]
+    EXT_TAB["`Chrome Tab\nAuto Blocking`"]
+    EXT_POP["`SOC Dashboard\nBatch Analysis`"]
+    BLK["`Warning Page\nPhishing Reasons`"]
 
-    DATA -->|"Split 70/15/15&nbsp;&nbsp;"| ML
-    SH -->|"Zero Skew&nbsp;&nbsp;"| ML
-    SH -->|"Import trực tiếp&nbsp;&nbsp;"| API
-    ML -->|"ONNX + XGBoost&nbsp;&nbsp;"| API
-    EXT_TAB -->|"POST /api/check-url&nbsp;&nbsp;"| API
-    EXT_POP -->|"POST /api/check-urls&nbsp;&nbsp;"| API
-    API -->|"Chặn + reasons&nbsp;&nbsp;"| BLK
+    DATA -->|"Split 70/15/15"| ML
+    SH -->|"Zero Skew"| ML
+    SH -->|"Direct Import"| API
+    ML -->|"ONNX + XGBoost"| API
+    EXT_TAB -->|"POST /api/check-url"| API
+    EXT_POP -->|"POST /api/check-urls"| API
+    API -->|"Block + Reasons"| BLK
 ```
 
 | Thành phần | Mô tả kỹ thuật chi tiết |
 | :--- | :--- |
-| **Dữ liệu thực tế** | OpenPhish (`300`), Phishing.Database (`29,997`), Tranco Top 1M (`30,000`); chia Grouped Stratified Split `70/15/15` theo `eTLD+1` (`0%` rò rỉ domain). |
+| **Real Dataset (`data/`)** | OpenPhish (`300`), Phishing.Database (`29,997`), Tranco Top 1M (`30,000`); chia Grouped Stratified Split `70/15/15` theo `eTLD+1` (`0%` rò rỉ domain). |
 | **Shared Module (`shared/`)** | Nguồn chân lý duy nhất tránh train/serve skew: 40 đặc trưng URL ngoại tuyến, Shannon Entropy, `URLTokenizer` char/word-level và giải thích `reasons`. |
-| **Huấn luyện AI (`ml_pipeline/`)** | Huấn luyện XGBoost và mạng 1D-CNN `URLNet` (PyTorch + 10% `<UNK>` dropout), tối ưu ngưỡng trên Validation Set và xuất ONNX (`< 6 MB` artifacts). |
+| **Model Training (`ml_pipeline/`)** | Huấn luyện XGBoost và mạng 1D-CNN `URLNet` (PyTorch + 10% `<UNK>` dropout), tối ưu ngưỡng trên Validation Set và xuất ONNX (`< 6 MB` artifacts). |
 | **Backend API (`backend/`)** | Flask + Waitress WSGI nạp sẵn mô hình vào RAM (`nthread=1`, ONNXRuntime) + `TTLCache`, phục vụ `/api/check-url` và `/api/check-urls` (tối đa 50 URLs). |
-| **Chrome Tab (`background.js`)** | Giám sát `chrome.tabs.onUpdated` với timeout `1500ms`, cơ chế fail-open (`OFF`) khi API ngoại tuyến, chuyển hướng phishing sang `blocked.html`. |
+| **Chrome Tab (`background.js`)** | Giám sát `chrome.tabs.onUpdated` với timeout `1500ms`, cơ chế fail-open (`OFF`) khi API ngoại tuyến, chuyển hướng phishing sang `Warning Page` (`blocked.html`). |
 | **SOC Dashboard (`popup.html`)** | Kiểm tra chủ động hàng loạt trước khi truy cập (tối đa 50 URL/lần), 3 thẻ KPI, thanh tỷ lệ rủi ro, bộ lọc trạng thái và xuất báo cáo CSV UTF-8 BOM. |
 
 ---
